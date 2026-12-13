@@ -25,7 +25,7 @@
   --mono:"Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
-*{ box-sizing:border-box; }
+*, *::before, *::after{ box-sizing:border-box; }
 html{ background:var(--ground); }
 body{ margin:0; font-family:var(--sans); color:var(--ink); background:var(--ground); -webkit-font-smoothing:antialiased; }
 a{ color:inherit; }
@@ -76,12 +76,12 @@ h2{ margin:0 0 22px; font-size:20px; line-height:1.2; font-weight:650; letter-sp
 
 /* pipeline of skills */
 .flowgrid{ position:relative; display:grid; grid-template-columns:repeat(3, 1fr); gap:24px; }
-.rail{ position:absolute; left:7px; right:calc((100% - 48px) / 3 - 7px); top:6px; height:2px; background:var(--line); }
+.rail{ position:absolute; left:9px; right:calc((100% - 48px) / 3 - 9px); top:8px; height:2px; background:var(--line); }
 .rail::after{ content:""; position:absolute; top:-3px; left:0; width:8px; height:8px; border-radius:50%; background:var(--accent);
   animation:packet 4.8s cubic-bezier(.45,.05,.55,.95) infinite; }
 @keyframes packet{ 0%{ left:0; opacity:0; } 6%{ opacity:1; } 94%{ opacity:1; } 100%{ left:calc(100% - 8px); opacity:0; } }
 .stage{ position:relative; padding-top:28px; }
-.stage::before{ content:""; position:absolute; top:0; left:0; width:14px; height:14px; border-radius:50%; background:#fff; border:2px solid var(--accent); }
+.stage::before{ content:""; position:absolute; top:0; left:0; width:18px; height:18px; border-radius:50%; background:#fff; border:2px solid var(--accent); }
 .stage h3{ margin:0; font-size:17px; font-weight:650; letter-spacing:-.01em; }
 .stage p{ margin:4px 0 14px; font-size:14px; color:var(--muted); }
 .chips{ list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:7px; }
@@ -152,7 +152,7 @@ h2{ margin:0 0 22px; font-size:20px; line-height:1.2; font-weight:650; letter-sp
   .lead{ font-size:23px; margin-top:24px; }
   .bio{ font-size:16px; }
   .flowgrid{ grid-template-columns:1fr; gap:26px; padding-left:28px; }
-  .rail{ left:6px; right:auto; top:6px; bottom:6px; width:2px; height:auto; }
+  .rail{ left:8px; right:auto; top:12px; bottom:12px; width:2px; height:auto; }
   .rail::after{ left:-3px; animation-name:packet-v; }
   @keyframes packet-v{ 0%{ top:0; opacity:0; } 6%{ opacity:1; } 94%{ opacity:1; } 100%{ top:calc(100% - 8px); opacity:0; } }
   .stage{ padding-top:0; }
