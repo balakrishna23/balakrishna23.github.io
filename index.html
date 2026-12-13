@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M. Bala Krishna · AI Automation Engineer, Hyderabad</title>
+<meta name="description" content="M. Bala Krishna, AI Automation Engineer in Hyderabad. I turn messy public data into clean leads with scrapers, data pipelines and LLM tools.">
+<meta property="og:title" content="M. Bala Krishna · AI Automation Engineer">
+<meta property="og:description" content="I turn messy public data into clean leads.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://balakrishna23.github.io/">
+<meta property="og:image" content="https://balakrishna23.github.io/bala.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://balakrishna23.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23141a22'/%3E%3Ccircle cx='10' cy='16' r='2.4' fill='white' opacity='.5'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='white' opacity='.75'/%3E%3Ccircle cx='22' cy='16' r='2.4' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ground:#ebe8e1; --onground:#1d2733; --onground-muted:#5c6470;
+  --accent:#2453d6; --accent-soft:#e8eefc;
+  --card:#ffffff; --ink:#141a22; --muted:#59626e; --line:#ebe8e2; --soft:#f6f5f2;
+  --sans:"Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono:"Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+*{ box-sizing:border-box; }
+html{ background:var(--ground); }
+body{ margin:0; font-family:var(--sans); color:var(--ink); background:var(--ground); -webkit-font-smoothing:antialiased; }
+a{ color:inherit; }
+img{ display:block; }
+#field{ position:fixed; inset:0; width:100%; height:100%; z-index:0; display:block; }
+.skip{ position:absolute; left:12px; top:-44px; z-index:10; background:var(--ink); color:#fff; padding:8px 12px; border-radius:8px; font-size:14px; text-decoration:none; }
+.skip:focus{ top:12px; }
+:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; border-radius:6px; }
+
+/* captions that explain the background, wide screens only */
+.cap{ position:fixed; top:18px; z-index:1; font:500 12.5px/1 var(--mono); color:var(--onground-muted); display:none; background:var(--ground); padding:6px 8px; border-radius:6px; }
+.cap.l{ left:16px; } .cap.r{ right:16px; }
+@media (min-width:1240px){ .cap{ display:block; } }
+
+.page{ position:relative; z-index:2; padding:76px 16px 0; }
+.card{ max-width:800px; margin:0 auto; background:var(--card); border-radius:20px;
+  box-shadow:0 0 0 1px rgba(20,26,34,.06), 0 30px 70px -40px rgba(20,26,34,.45); overflow:hidden; }
+.sec{ padding:36px 52px; border-top:1px solid var(--line); }
+
+/* status bar */
+.status{ display:flex; justify-content:space-between; align-items:center; gap:16px; padding:16px 52px; background:var(--soft);
+  font:400 13px/1.4 var(--mono); color:var(--muted); }
+.open{ display:inline-flex; align-items:center; gap:9px; color:var(--ink); font-weight:500; }
+.open i{ width:8px; height:8px; border-radius:50%; background:#1fa463; box-shadow:0 0 0 4px rgba(31,164,99,.15); }
+.clocks b{ color:var(--ink); font-weight:500; }
+
+/* intro */
+.intro{ border-top:0; padding-top:44px; padding-bottom:40px; }
+.who{ display:flex; align-items:center; gap:20px; }
+.who img{ width:84px; height:84px; border-radius:50%; object-fit:cover; flex:none; }
+h1{ margin:0; font-size:38px; line-height:1.05; font-weight:650; letter-spacing:-.035em; }
+.role{ margin:8px 0 0; font-size:16px; color:var(--muted); }
+.lead{ margin:32px 0 0; font-size:30px; line-height:1.2; font-weight:600; letter-spacing:-.03em; }
+.bio{ margin:12px 0 0; font-size:16.5px; line-height:1.6; color:#2c3440; max-width:56ch; }
+.btns{ display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:28px; }
+.btn{ display:inline-flex; align-items:center; gap:9px; height:44px; padding:0 18px; border-radius:99px; font-size:15px; font-weight:550;
+  text-decoration:none; border:1px solid #dcd9d2; background:#fff; transition:transform .15s ease, border-color .15s ease, background-color .15s ease, color .15s ease; }
+.btn:hover{ border-color:#9aa1aa; transform:translateY(-1px); }
+.btn:active{ transform:scale(.97); }
+.btn.primary{ background:var(--ink); border-color:var(--ink); color:#fff; }
+.btn.primary:hover{ background:var(--accent); border-color:var(--accent); }
+.btn.round{ width:44px; padding:0; justify-content:center; }
+.btn svg{ width:16px; height:16px; flex:none; }
+.ico{ width:16px; height:16px; flex:none; display:inline-block; background:var(--c, currentColor);
+  -webkit-mask:var(--i) center/contain no-repeat; mask:var(--i) center/contain no-repeat; }
+
+h2{ margin:0 0 22px; font-size:20px; line-height:1.2; font-weight:650; letter-spacing:-.02em; }
+
+/* pipeline of skills */
+.flowgrid{ position:relative; display:grid; grid-template-columns:repeat(3, 1fr); gap:24px; }
+.rail{ position:absolute; left:7px; right:calc((100% - 48px) / 3 - 7px); top:6px; height:2px; background:var(--line); }
+.rail::after{ content:""; position:absolute; top:-3px; left:0; width:8px; height:8px; border-radius:50%; background:var(--accent);
+  animation:packet 4.8s cubic-bezier(.45,.05,.55,.95) infinite; }
+@keyframes packet{ 0%{ left:0; opacity:0; } 6%{ opacity:1; } 94%{ opacity:1; } 100%{ left:calc(100% - 8px); opacity:0; } }
+.stage{ position:relative; padding-top:28px; }
+.stage::before{ content:""; position:absolute; top:0; left:0; width:14px; height:14px; border-radius:50%; background:#fff; border:2px solid var(--accent); }
+.stage h3{ margin:0; font-size:17px; font-weight:650; letter-spacing:-.01em; }
+.stage p{ margin:4px 0 14px; font-size:14px; color:var(--muted); }
+.chips{ list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:7px; }
+.chips li{ display:inline-flex; align-items:center; gap:7px; height:30px; padding:0 11px; border-radius:99px; background:var(--soft); font-size:13.5px; font-weight:500; }
+.chips .ico{ width:14px; height:14px; }
+.runs{ margin:26px 0 0; font-size:14px; color:var(--muted); }
+.runs b{ color:var(--ink); font-weight:550; }
+
+/* systems */
+.work{ padding-bottom:12px; }
+.work h2{ margin-bottom:8px; }
+.proj{ border-top:1px solid var(--line); margin:0 -52px; }
+.proj:first-of-type{ border-top:0; }
+.proj summary{ list-style:none; cursor:pointer; display:grid; grid-template-columns:52px 1fr 32px; grid-template-areas:"tile head chev" "tile body chev";
+  column-gap:18px; row-gap:6px; align-items:center; padding:24px 52px; transition:background-color .15s ease; }
+.proj summary::-webkit-details-marker{ display:none; }
+.proj summary:hover{ background:var(--soft); }
+.tile{ grid-area:tile; width:52px; height:52px; border-radius:50%; display:grid; place-items:center; }
+.tile svg{ width:24px; height:24px; }
+.t-brief{ background:var(--ink); color:#fff; font:500 12px/1 var(--mono); letter-spacing:-.04em; }
+.t-cand{ background:#e6f4ec; color:#16824a; }
+.t-recr{ background:var(--accent-soft); color:var(--accent); }
+.phead{ grid-area:head; display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; }
+.ptitle{ margin:0; font-size:18.5px; font-weight:650; letter-spacing:-.02em; }
+.badge{ font:500 12px/1 var(--mono); padding:5px 9px; border-radius:99px; background:var(--accent-soft); color:var(--accent); }
+.pbody{ grid-area:body; }
+.pdesc{ display:block; margin:0; font-size:15px; line-height:1.55; color:#2c3440; }
+.flow{ display:grid; grid-template-columns:1fr auto 1fr auto 1fr; align-items:stretch; gap:6px; margin-top:14px; font:400 12.5px/1.4 var(--mono); }
+.flow span{ display:flex; flex-direction:column; justify-content:center; padding:7px 10px; border-radius:8px; background:var(--soft); color:#36404c; }
+.flow b{ display:block; font-weight:inherit; }
+.flow span:last-child{ background:var(--accent-soft); color:var(--accent); font-weight:500; }
+.flow i{ font-style:normal; color:#9aa1aa; align-self:center; }
+.chev{ grid-area:chev; justify-self:end; width:32px; height:32px; border-radius:50%; display:grid; place-items:center; background:var(--soft); color:var(--muted);
+  transition:transform .25s ease, background-color .15s ease; }
+.chev svg{ width:12px; height:12px; }
+.proj[open] .chev{ transform:rotate(180deg); background:var(--accent-soft); color:var(--accent); }
+.more{ padding:0 52px 26px calc(52px + 52px + 18px); font-size:15px; line-height:1.6; color:#2c3440; }
+.more ul{ margin:0; padding-left:18px; }
+.more li{ margin:0 0 6px; }
+.more .note{ margin:10px 0 0; color:var(--muted); font-size:13.5px; }
+.gh{ display:flex; justify-content:space-between; align-items:center; gap:16px; margin:0 -52px; padding:20px 52px; border-top:1px solid var(--line);
+  font-size:15px; text-decoration:none; color:var(--muted); transition:background-color .15s ease, color .15s ease; }
+.gh b{ color:var(--ink); font-weight:600; }
+.gh:hover{ background:var(--soft); color:var(--ink); }
+.gh .arr{ transition:transform .15s ease; }
+.gh:hover .arr{ transform:translateX(4px); }
+
+/* footer on the field */
+.foot{ position:relative; z-index:2; text-align:center; color:var(--onground); padding:72px 16px 104px; }
+.foot-in{ display:inline-block; max-width:100%; }
+.foot h2{ margin:0; font-size:30px; letter-spacing:-.03em; }
+.foot p{ margin:10px auto 0; font-size:16px; line-height:1.55; max-width:44ch; color:var(--onground); }
+.foot .btn{ margin-top:24px; height:50px; padding:0 22px; font-size:16px; background:var(--ink); border-color:var(--ink); color:#fff; }
+.foot .btn:hover{ background:var(--accent); border-color:var(--accent); }
+.foot nav{ display:flex; justify-content:center; flex-wrap:wrap; gap:8px 22px; margin-top:22px; font-size:14.5px; font-weight:500; }
+.foot nav a, .foot nav button{ color:var(--onground); text-underline-offset:4px; }
+.foot nav button{ font:inherit; background:none; border:0; padding:0; cursor:pointer; text-decoration:underline; }
+
+@media (max-width:760px){
+  .page{ padding:14px 12px 0; }
+  .status{ padding:13px 20px; font-size:12px; flex-wrap:wrap; row-gap:4px; }
+  .sec{ padding:28px 20px; }
+  .intro{ padding-top:30px; }
+  .who{ gap:16px; }
+  .who img{ width:68px; height:68px; }
+  h1{ font-size:29px; }
+  .role{ font-size:15px; }
+  .lead{ font-size:23px; margin-top:24px; }
+  .bio{ font-size:16px; }
+  .flowgrid{ grid-template-columns:1fr; gap:26px; padding-left:28px; }
+  .rail{ left:6px; right:auto; top:6px; bottom:6px; width:2px; height:auto; }
+  .rail::after{ left:-3px; animation-name:packet-v; }
+  @keyframes packet-v{ 0%{ top:0; opacity:0; } 6%{ opacity:1; } 94%{ opacity:1; } 100%{ top:calc(100% - 8px); opacity:0; } }
+  .stage{ padding-top:0; }
+  .stage::before{ left:-28px; top:3px; }
+  .proj, .gh{ margin:0 -20px; }
+  .proj summary{ grid-template-columns:44px 1fr 32px; grid-template-areas:"tile head chev" "body body body"; column-gap:14px; row-gap:12px; padding:20px; }
+  .tile{ width:44px; height:44px; }
+  .t-brief{ font-size:10.5px; }
+  .ptitle{ font-size:17px; }
+  .more{ padding:0 20px 22px; }
+  .gh{ padding:18px 20px; }
+  .work{ padding-bottom:0; }
+  .flow{ display:block; padding:10px 12px; border-radius:10px; background:var(--soft); font-size:12.5px; line-height:1.75; }
+  .flow span, .flow span:last-child{ display:inline; padding:0; background:none; }
+  .flow b{ display:inline; }
+  .flow b + b::before{ content:", "; }
+  .flow b + b.cont::before{ content:" "; }
+  .flow i{ margin:0 6px; }
+  .btns{ display:grid; grid-template-columns:1.15fr 1fr 42px 42px; gap:6px; }
+  .btn{ height:42px; padding:0 8px; gap:7px; font-size:14.5px; justify-content:center; white-space:nowrap; }
+  .btn.round{ width:42px; }
+  .foot{ padding:56px 16px 110px; }
+  .foot h2{ font-size:25px; }
+}
+@media (prefers-reduced-motion: no-preference){
+  .card > *, .foot-in{ animation:rise .7s cubic-bezier(.2,.7,.2,1) both; }
+  .card > :nth-child(2){ animation-delay:.08s; }
+  .card > :nth-child(3){ animation-delay:.16s; }
+  .card > :nth-child(4){ animation-delay:.24s; }
+  .foot-in{ animation-delay:.3s; }
+}
+@keyframes rise{ from{ opacity:0; transform:translateY(16px); } to{ opacity:1; transform:none; } }
+@media (prefers-reduced-motion: reduce){
+  .rail::after{ animation:none; display:none; }
+  .btn, .chev, .gh .arr{ transition:none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#work">Skip to projects</a>
+<canvas id="field" aria-hidden="true"></canvas>
+<span class="cap l" aria-hidden="true">raw public data →</span>
+<span class="cap r" aria-hidden="true">→ clean leads</span>
+
+<div class="page" id="top">
+  <main class="card">
+    <div class="status">
+      <span class="open"><i></i>Open to new roles</span>
+      <span class="clocks" title="I work with a team in Sydney">Hyderabad <b data-tz="Asia/Kolkata">--:--</b> · Sydney <b data-tz="Australia/Sydney">--:--</b></span>
+    </div>
+
+    <section class="sec intro" aria-labelledby="name">
+      <div class="who">
+        <img src="bala.jpg" width="240" height="240" alt="Bala Krishna, smiling, outdoors">
+        <div>
+          <h1 id="name">M. Bala Krishna</h1>
+          <p class="role">AI Automation Engineer · Hyderabad, India</p>
+        </div>
+      </div>
+      <p class="lead">I turn messy public data into clean leads.</p>
+      <p class="bio">Scrapers, data pipelines and LLM tools for sales and recruiting teams. Working remotely for Illoura Services, Australia, since April 2026.</p>
+      <div class="btns">
+        <a class="btn primary" href="mailto:balakrishna200408@gmail.com"><span class="ico" style="--i:url(icons/gmail.svg)"></span>Email me</a>
+        <a class="btn" href="Bala-Krishna-Resume.pdf" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.5 6.8 8 10.3l3.5-3.5M3 13.5h10"/></svg>Résumé</a>
+        <a class="btn round" href="https://github.com/balakrishna23" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><span class="ico" style="--i:url(icons/github.svg);--c:#181717"></span></a>
+        <a class="btn round" href="https://www.linkedin.com/in/bala-krishna-2573a3354" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><span class="ico" style="--i:url(icons/linkedin.svg);--c:#0A66C2"></span></a>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="how-h">
+      <h2 id="how-h">How I build</h2>
+      <div class="flowgrid">
+        <span class="rail" aria-hidden="true"></span>
+        <div class="stage">
+          <h3>Collect</h3>
+          <p>Scrape and pull public data</p>
+          <ul class="chips">
+            <li><span class="ico" style="--i:url(icons/scrapy.svg);--c:#60A839"></span>Scrapy</li>
+            <li><svg class="ico" style="background:none" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="2.5" width="14" height="11" rx="2" fill="none" stroke="#2EAD33" stroke-width="1.5"/><path d="M1.8 5.5h12.4" stroke="#2EAD33" stroke-width="1.3"/><path d="M5 8.4l1.7 1.6L5 11.6" fill="none" stroke="#2EAD33" stroke-width="1.4"/></svg>Playwright</li>
+            <li><span class="ico" style="--i:url(icons/python.svg);--c:#3776AB"></span>Python</li>
+            <li>REST APIs</li>
+          </ul>
+        </div>
+        <div class="stage">
+          <h3>Enrich</h3>
+          <p>Clean, match and add AI</p>
+          <ul class="chips">
+            <li><span class="ico" style="--i:url(icons/claude.svg);--c:#D97757"></span>Claude &amp; MCP</li>
+            <li><span class="ico" style="--i:url(icons/googlegemini.svg);--c:#4C7CF0"></span>Gemini</li>
+            <li>Clay</li>
+            <li>RAG</li>
+          </ul>
+        </div>
+        <div class="stage">
+          <h3>Deliver</h3>
+          <p>Send it where teams work</p>
+          <ul class="chips">
+            <li><span class="ico" style="--i:url(icons/n8n.svg);--c:#EA4B71"></span>n8n</li>
+            <li><span class="ico" style="--i:url(icons/make.svg);--c:#6D00CC"></span>Make.com</li>
+            <li><span class="ico" style="--i:url(icons/googlesheets.svg);--c:#1E8E3E"></span>Sheets</li>
+            <li><span class="ico" style="--i:url(icons/nextdotjs.svg);--c:#000"></span>Next.js</li>
+          </ul>
+        </div>
+      </div>
+      <p class="runs">Runs on <b>TypeScript</b>, <b>SQLite</b>, <b>PostgreSQL</b>, <b>Supabase</b> and <b>AWS</b> Linux, tested in GitHub Actions.</p>
+    </section>
+
+    <section class="sec work" id="work" aria-labelledby="work-h">
+      <h2 id="work-h">Systems I've built</h2>
+
+      <details class="proj">
+        <summary>
+          <span class="tile t-brief" aria-hidden="true">08:15</span>
+          <span class="phead"><span class="ptitle">Daily tender brief</span><span class="badge">every morning</span></span>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 4.5 6 8.5l4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="pbody">
+            <span class="pdesc">Scrapers that track Australian government tenders and email the sales team a brief at 08:15 Sydney time.</span>
+            <span class="flow"><span><b>4 public sources</b></span><i>→</i><span><b>8 collectors</b><b>427k contracts</b></span><i>→</i><span><b>08:15 email</b><b>Sheets · Claude</b></span></span>
+          </span>
+        </summary>
+        <div class="more">
+          <ul>
+            <li>8 collectors (6 Scrapy and Playwright spiders, an NSW fetcher and the OCDS contracts API) covering AusTender, BuyICT, NSW and ACT.</li>
+            <li>About 427,000 contracts in SQLite, published to Google Sheets.</li>
+            <li>The team asks questions of the data in Claude Desktop through a read-only MCP server.</li>
+            <li>Runs on scheduled jobs on an AWS Linux server, with backups, data-quality checks and 1,300+ automated tests in GitHub Actions.</li>
+          </ul>
+          <p class="note">Company code, so there is no public link.</p>
+        </div>
+      </details>
+
+      <details class="proj">
+        <summary>
+          <span class="tile t-cand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.6"/><path d="M2.5 19.5c.7-3.3 3.3-5 6.5-5 1.5 0 2.8.4 3.9 1.1"/><path d="M14.5 18l2.3 2.3 4.7-4.8"/></svg></span>
+          <span class="phead"><span class="ptitle">Candidate intelligence</span><span class="badge">8,951 people</span></span>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 4.5 6 8.5l4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="pbody">
+            <span class="pdesc">Turns public healthcare registrations into a clean, matched contact list for recruiters.</span>
+            <span class="flow"><span><b>9,130 registrations</b></span><i>→</i><span><b>dedupe · match</b><b>Clay enrichment</b></span><i>→</i><span><b>8,951 checked contacts</b></span></span>
+          </span>
+        </summary>
+        <div class="more">
+          <ul>
+            <li>9,130 registrations deduplicated to 8,951 unique people and matched to LinkedIn profiles.</li>
+            <li>Enriched through Clay in controlled, cost-tracked batches.</li>
+            <li>Only contacts that pass opt-out checks are exported. Node.js and SQLite, about 200 tests.</li>
+          </ul>
+          <p class="note">Company code, so there is no public link.</p>
+        </div>
+      </details>
+
+      <details class="proj">
+        <summary>
+          <span class="tile t-recr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 9h18"/><path d="M7 13h6M7 16h8" stroke-linecap="round"/></svg></span>
+          <span class="phead"><span class="ptitle">Recruitment platform</span><span class="badge">in use</span></span>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 4.5 6 8.5l4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="pbody">
+            <span class="pdesc">Recruitment website, candidate portal and admin panel that imports roles from government job boards.</span>
+            <span class="flow"><span><b>8 government</b><b class="cont">job boards</b></span><i>→</i><span><b>Next.js</b><b>Supabase · Drizzle</b></span><i>→</i><span><b>candidate portal</b><b>admin panel</b></span></span>
+          </span>
+        </summary>
+        <div class="more">
+          <ul>
+            <li>Imports roles from the WA, TAS, VIC, NT, Workforce Australia, APS, QLD and ACT job boards.</li>
+            <li>Next.js 16, React 19, TypeScript, Supabase Auth, PostgreSQL with Drizzle ORM, JobAdder API and Resend email.</li>
+            <li>Tested with Vitest and Playwright end-to-end tests.</li>
+          </ul>
+        </div>
+      </details>
+
+      <a class="gh" href="https://github.com/balakrishna23" target="_blank" rel="noopener">
+        <span>My own projects, like <b>Claude Codex Studio</b> and <b>LexGuard AI</b>, are on GitHub</span><span class="arr" aria-hidden="true">→</span>
+      </a>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-in">
+      <h2>Have a role in mind?</h2>
+      <p>Open to AI automation and Python roles in Hyderabad or remote. I can join immediately.</p>
+      <a class="btn" href="mailto:balakrishna200408@gmail.com"><span class="ico" style="--i:url(icons/gmail.svg)"></span>balakrishna200408@gmail.com</a>
+      <nav aria-label="Links">
+        <a href="https://github.com/balakrishna23" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/bala-krishna-2573a3354" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="Bala-Krishna-Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+        <a href="#top">Top ↑</a>
+        <button type="button" data-pause aria-pressed="false">Pause motion</button>
+      </nav>
+    </div>
+  </footer>
+</div>
+
+<script>
+(() => {
+  /* live clocks */
+  const fmt = tz => new Intl.DateTimeFormat('en-GB', { hour:'2-digit', minute:'2-digit', hour12:false, timeZone:tz });
+  const clocks = [...document.querySelectorAll('[data-tz]')].map(el => [el, fmt(el.dataset.tz)]);
+  const tick = () => { const now = new Date(); clocks.forEach(([el, f]) => el.textContent = f.format(now)); };
+  tick(); setInterval(tick, 15000);
+
+  /* colours of the background records */
+  const th = { dot:[29,39,51], lead:[36,83,214], orderA:.30, messA:[.10,.45], odd:[201,128,40] };
+
+  /* the field: scattered on the left, ordered on the right, the card is the pipeline in between */
+  const cv = document.getElementById('field');
+  const ctx = cv.getContext('2d');
+  const card = document.querySelector('.card');
+  const foot = document.querySelector('.foot-in');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W = 0, H = 0, S = 22, cols = 0, rows = 0, running = !reduce, raf = 0, lastT = 0, last = 0, t0 = performance.now(), pausedAt = 0;
+  let px = -1e4, py = -1e4, pAmt = 0, lastMove = -1e9;
+
+  function resize(){
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    S = W < 760 ? 18 : 22;
+    cols = Math.ceil(W / S) + 2; rows = Math.ceil(H / S) + 2;
+  }
+  const hash = (i, j) => { let h = Math.imul(i, 374761393) + Math.imul(j, 668265263) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); h ^= h >>> 16; return (h >>> 0) / 4294967295; };
+  const wave = (x, y, t) => Math.sin(x * 1.7 + t * 1.3 + Math.sin(y * 1.3 + t * .7)) * .5 + Math.sin(y * 2.1 - t * 1.1 + Math.sin(x * .9 - t * .5)) * .5;
+  const smooth = (a, b, x) => { const k = Math.min(1, Math.max(0, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
+  const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+
+  const V = 16;   // px per second the records drift to the right
+  function draw(t){
+    lastT = t;
+    ctx.clearRect(0, 0, W, H);
+    const cr = card.getBoundingClientRect();
+    const fr = foot.getBoundingClientRect();
+    const a = cr.left + cr.width * .15, b = cr.right - cr.width * .15;   // the clean-up happens behind the card
+    const now = performance.now();
+    pAmt += ((now - lastMove < 1200 ? 1 : 0) - pAmt) * .06;
+    const shift = t * V, base = Math.floor(shift / S), off = shift - base * S;
+    ctx.lineCap = 'round';
+    for (let j = 0; j < rows; j++) {
+      const y0 = j * S + S * .5;
+      for (let i = -1; i < cols; i++) {
+        const k = i - base;                       // a stable id, so each record keeps its look as it drifts
+        const x0 = i * S + off;
+        const o = smooth(a, b, x0);
+        const dxp = x0 - px, dyp = y0 - py;
+        const pg = Math.exp(-(dxp * dxp + dyp * dyp) / (2 * 110 * 110)) * pAmt;
+        const m = Math.max(1 - o, pg);            // 1 = raw, 0 = clean
+        const h1 = hash(k, j), h2 = hash(j + 91, k + 17), h3 = hash(k + 7, j + 313);
+        if (m > .02 && h1 < .30 * m) continue;    // gaps: missing values in the raw data
+        const fx = k * .35 - t * .2;
+        const x = x0 + m * S * .8 * wave(fx, j * .41, t * .6 + h1 * 6);
+        const y = y0 + m * S * .8 * wave(j * .37 + 5.2, fx + 3.1, t * .5 + h2 * 6);
+        const rawL = h3 < .45 ? 0 : 2 + h3 * 5;  // raw: dots and dashes at odd angles
+        const rawA = h2 * 6.2832 + t * (h1 - .5) * .8;
+        const rawW = 1.3 + h1 * 2.2;
+        const L = S * .42 + (rawL - S * .42) * m;
+        const ang = rawA * m;
+        let w = 2.2 + (rawW - 2.2) * m;
+        let alpha = th.orderA + (th.messA[0] + h1 * (th.messA[1] - th.messA[0]) - th.orderA) * m;
+        let col = (m > .5 && h2 > .84) ? th.odd : th.dot;
+        if (h3 > .955 && o > .97 && m < .05) { col = th.lead; alpha = .95; w = 2.8; }   // a lead
+        const fd = Math.max(fr.left - 30 - x, x - fr.right - 30, fr.top - 24 - y, y - fr.bottom - 24);
+        if (fd < 60) { if (fd <= 0) continue; alpha *= fd / 60; }
+        const hx = Math.cos(ang) * L * .5, hy = Math.sin(ang) * L * .5;
+        ctx.strokeStyle = rgba(col, alpha.toFixed(3));
+        ctx.lineWidth = w;
+        ctx.beginPath(); ctx.moveTo(x - hx, y - hy); ctx.lineTo(x + hx, y + hy); ctx.stroke();
+      }
+    }
+  }
+
+  function loop(now){
+    raf = requestAnimationFrame(loop);
+    if (now - last < 33) return;
+    last = now; draw((now - t0) / 1000);
+  }
+  function play(){ if (running) return; running = true; t0 = performance.now() - pausedAt * 1000; raf = requestAnimationFrame(loop); sync(); }
+  function pause(){ if (!running) return; running = false; pausedAt = (performance.now() - t0) / 1000; cancelAnimationFrame(raf); sync(); }
+  function sync(){
+    document.documentElement.classList.toggle('paused', !running);
+    document.querySelectorAll('[data-pause]').forEach(btn => { btn.textContent = running ? 'Pause motion' : 'Play motion'; btn.setAttribute('aria-pressed', String(!running)); });
+  }
+
+  document.querySelectorAll('[data-pause]').forEach(btn => btn.addEventListener('click', () => running ? pause() : play()));
+  addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; lastMove = performance.now(); if (!running) draw(lastT); }, { passive:true });
+  addEventListener('resize', () => { resize(); draw(lastT); });
+  addEventListener('scroll', () => { if (!running) draw(lastT); }, { passive:true });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) cancelAnimationFrame(raf); else if (running) raf = requestAnimationFrame(loop); });
+
+  resize();
+  if (running) { running = false; play(); } else { draw(0); sync(); }
+})();
+</script>
+</body>
+</html>
