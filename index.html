@@ -151,6 +151,51 @@ h2{ margin:0 0 22px; font-size:20px; line-height:1.2; font-weight:650; letter-sp
 .more ul{ margin:0; padding-left:18px; }
 .more li{ margin:0 0 6px; }
 .more .note{ margin:10px 0 0; color:var(--muted); font-size:13.5px; }
+
+/* what each system produces, rebuilt in HTML with made-up rows (FACTS.md: no agency names, no contract numbers) */
+.shot{ margin:2px 0 20px; padding:12px; border-radius:14px; background:var(--soft); }
+.shot figcaption{ margin:10px 4px 0; font-size:12.5px; line-height:1.45; color:var(--muted); }
+.win{ background:var(--card); border-radius:10px; box-shadow:0 0 0 1px #e4e1da; overflow:hidden; font-size:13px; line-height:1.35; color:var(--ink); }
+.win b{ font-weight:600; }
+.win small{ display:block; margin-top:2px; font-size:12px; color:var(--muted); }
+.w-dim{ color:var(--muted); }
+.w-head{ display:flex; align-items:center; gap:10px; padding:11px 14px; border-bottom:1px solid var(--line); }
+.w-head .w-sub{ margin-left:auto; font:500 12px/1 var(--mono); color:var(--muted); white-space:nowrap; }
+.w-row{ display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:12px; padding:9px 14px; }
+.w-row + .w-row{ border-top:1px solid var(--line); }
+.w-th{ padding-block:7px; font-size:11.5px; color:var(--muted); background:#fbfaf8; }
+.w-c{ text-align:center; } .w-n{ text-align:right; font:500 12.5px/1 var(--mono); font-variant-numeric:tabular-nums; }
+.w-th .w-n{ font:inherit; }
+.tag{ display:inline-block; justify-self:end; padding:4px 8px; border-radius:99px; font-size:11.5px; font-weight:500; line-height:1; white-space:nowrap; background:var(--soft); color:#36404c; }
+.tag.blue{ background:var(--accent-soft); color:var(--accent); }
+.tag.green{ background:var(--ok-soft); color:#16824a; }
+.tag.dark{ background:var(--ink); color:#fff; }
+.tk{ width:15px; height:15px; color:#16824a; vertical-align:-3px; }
+.w-foot{ display:flex; flex-wrap:wrap; gap:8px; padding:10px 14px; border-top:1px solid var(--line); background:#fbfaf8; }
+.w-foot > span{ display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border-radius:99px; background:var(--card); box-shadow:0 0 0 1px var(--line); font-size:12px; color:#36404c; }
+.w-foot .ico, .w-head .ico{ width:14px; height:14px; }
+.w-av{ flex:none; width:30px; height:30px; border-radius:50%; display:grid; place-items:center; background:var(--ink); color:#fff; font:500 10px/1 var(--mono); letter-spacing:-.04em; }
+.w-mail .w-head{ align-items:flex-start; }
+.w-sheet .w-row{ grid-template-columns:minmax(0,1fr) 64px 64px; }
+.mg{ display:inline-block; margin-left:6px; padding:2px 6px; border-radius:99px; background:var(--accent-soft); color:var(--accent); font:500 11px/1.2 var(--mono); vertical-align:1px; }
+.held b{ color:var(--muted); font-weight:500; }
+.w-admin{ display:grid; grid-template-columns:118px minmax(0,1fr); }
+.w-side{ display:flex; flex-direction:column; gap:2px; padding:12px 8px; background:#fbfaf8; border-right:1px solid var(--line); font-size:12.5px; }
+.w-side b{ padding:0 8px 10px; }
+.w-side span{ padding:6px 8px; border-radius:6px; color:#36404c; }
+.w-side .on{ background:var(--accent-soft); color:var(--accent); font-weight:600; }
+.w-admin .w-row{ grid-template-columns:minmax(0,1fr) 72px 70px; }
+.w-btn{ margin-left:auto; padding:6px 10px; border-radius:99px; background:var(--ink); color:#fff; font-size:12px; font-weight:500; white-space:nowrap; }
+.fresh{ background:#f5f8ff; }
+@media (max-width:560px){
+  .shot{ margin-inline:-8px; padding:8px; }
+  .w-head, .w-row, .w-foot{ padding-inline:11px; }
+  .w-side{ display:none; }
+  .w-admin{ grid-template-columns:1fr; }
+  .w-sheet .w-row{ grid-template-columns:minmax(0,1fr) 52px 54px; gap:8px; }
+  .w-admin .w-row{ grid-template-columns:minmax(0,1fr) 70px; gap:8px; }
+  .w-admin .w-ap{ display:none; }
+}
 .linkbtn{ font:inherit; color:var(--accent); background:none; border:0; padding:0; cursor:pointer; text-decoration:underline; text-underline-offset:3px; }
 .gh{ display:flex; justify-content:space-between; align-items:center; gap:16px; margin:0 -52px; padding:20px 52px; border-top:1px solid var(--line);
   font-size:15px; text-decoration:none; color:var(--muted); transition:background-color .15s ease, color .15s ease; }
@@ -403,6 +448,7 @@ dialog.game::backdrop{ background:rgba(20,26,34,.45); }
 
     <section class="sec work" id="work" aria-labelledby="work-h">
       <h2 id="work-h">Systems I've built</h2>
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="tk" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7.2" fill="#e6f4ec"/><path d="M4.8 8.3l2.2 2.2 4.2-4.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
 
       <details class="proj">
         <summary>
@@ -415,6 +461,21 @@ dialog.game::backdrop{ background:rgba(20,26,34,.45); }
           </span>
         </summary>
         <div class="more">
+          <figure class="shot">
+            <div class="win w-mail" role="img" aria-label="Example of the 08:15 email: four tenders, each with a role, contract length, city and closing day, with links to the full sheet and to Claude.">
+              <div class="w-head">
+                <span class="w-av">8:15</span>
+                <span><b>Tender brief</b> <span class="w-dim">to Sales team</span><small>Monday: 6 new tenders, 2 closing this week</small></span>
+                <span class="w-sub">08:15</span>
+              </div>
+              <div class="w-row"><span><b>Senior Data Engineer</b><small>12 months · Canberra · closes Thu</small></span><span class="tag blue">New</span></div>
+              <div class="w-row"><span><b>ServiceNow Developer</b><small>6 months · Sydney · closes Fri</small></span><span class="tag blue">New</span></div>
+              <div class="w-row"><span><b>Cloud Security Architect</b><small>9 months · Brisbane · closes Mon</small></span><span class="tag dark">Closing</span></div>
+              <div class="w-row"><span><b>Business Analyst</b><small>12 months · Hobart · closes Wed</small></span><span class="tag">Changed</span></div>
+              <div class="w-foot"><span><span class="ico" style="--i:url(icons/googlesheets.svg);--c:#1E8E3E"></span>Full list in Sheets</span><span><span class="ico" style="--i:url(icons/claude.svg);--c:#D97757"></span>Ask Claude about these</span></div>
+            </div>
+            <figcaption>What lands in the sales inbox at 08:15. Rebuilt in HTML with made-up rows.</figcaption>
+          </figure>
           <ul>
             <li>8 collectors (6 Scrapy and Playwright spiders, an NSW fetcher and the OCDS contracts API) covering AusTender, BuyICT, NSW and ACT.</li>
             <li>About 427,000 contracts in SQLite, published to Google Sheets.</li>
@@ -436,6 +497,18 @@ dialog.game::backdrop{ background:rgba(20,26,34,.45); }
           </span>
         </summary>
         <div class="more">
+          <figure class="shot">
+            <div class="win w-sheet" role="img" aria-label="Example of the clean contact list: one row per person, with LinkedIn match and export status. One person had two registrations merged into one row, and a person who opted out is held back.">
+              <div class="w-head"><span class="ico" style="--i:url(icons/googlesheets.svg);--c:#1E8E3E"></span><b>Clean contacts</b><span class="w-sub">8,951 rows</span></div>
+              <div class="w-row w-th"><span>Person</span><span class="w-c">LinkedIn</span><span class="w-c">Export</span></div>
+              <div class="w-row"><span><b>Priya Nair</b><span class="mg">2 → 1</span><small>Nurse and midwife · Westmead NSW</small></span><span class="w-c"><svg class="tk"><use href="#tk"/></svg></span><span class="w-c"><svg class="tk"><use href="#tk"/></svg></span></div>
+              <div class="w-row"><span><b>James Walker</b><small>Physiotherapist · Fitzroy VIC</small></span><span class="w-c"><svg class="tk"><use href="#tk"/></svg></span><span class="w-c"><svg class="tk"><use href="#tk"/></svg></span></div>
+              <div class="w-row"><span><b>Mei Chen</b><small>General practitioner · Toowong QLD</small></span><span class="w-c"><svg class="tk"><use href="#tk"/></svg></span><span class="w-c"><svg class="tk"><use href="#tk"/></svg></span></div>
+              <div class="w-row"><span><b>Aisha Rahman</b><small>Pharmacist · Subiaco WA</small></span><span class="w-c w-dim">none</span><span class="w-c"><svg class="tk"><use href="#tk"/></svg></span></div>
+              <div class="w-row held"><span><b>Daniel Costa</b><small>Dentist · Glenelg SA · opted out</small></span><span class="w-c"><svg class="tk"><use href="#tk"/></svg></span><span class="w-c"><span class="tag">Held</span></span></div>
+            </div>
+            <figcaption>The list recruiters get: one row per person, opt-outs held back. Made-up rows.</figcaption>
+          </figure>
           <ul>
             <li>9,130 registrations deduplicated to 8,951 unique people and matched to LinkedIn profiles.</li>
             <li>Enriched through Clay in controlled, cost-tracked batches.</li>
@@ -456,6 +529,20 @@ dialog.game::backdrop{ background:rgba(20,26,34,.45); }
           </span>
         </summary>
         <div class="more">
+          <figure class="shot">
+            <div class="win w-admin" role="img" aria-label="Example of the admin panel's job list: roles imported from government job boards, with the board, city, applicant count and status of each.">
+              <div class="w-side"><b>Admin</b><span class="on">Jobs</span><span>Applications</span><span>Candidates</span><span>Messages</span></div>
+              <div>
+                <div class="w-head"><b>Jobs</b><span class="w-dim">from 8 job boards</span><span class="w-btn">Import now</span></div>
+                <div class="w-row w-th"><span>Role</span><span class="w-n w-ap">Applicants</span><span class="w-c">Status</span></div>
+                <div class="w-row"><span><b>Senior Policy Officer</b><small>APS · Canberra</small></span><span class="w-n w-ap">12</span><span class="w-c"><span class="tag green">Live</span></span></div>
+                <div class="w-row"><span><b>Registered Nurse, ICU</b><small>WA · Perth</small></span><span class="w-n w-ap">7</span><span class="w-c"><span class="tag green">Live</span></span></div>
+                <div class="w-row"><span><b>Data Analyst</b><small>VIC · Melbourne</small></span><span class="w-n w-ap">4</span><span class="w-c"><span class="tag green">Live</span></span></div>
+                <div class="w-row fresh"><span><b>Project Coordinator</b><small>QLD · Brisbane</small></span><span class="w-n w-ap">0</span><span class="w-c"><span class="tag blue">Imported</span></span></div>
+              </div>
+            </div>
+            <figcaption>The admin panel's job list, filled from the boards. Made-up rows.</figcaption>
+          </figure>
           <ul>
             <li>Imports roles from the WA, TAS, VIC, NT, Workforce Australia, APS, QLD and ACT job boards.</li>
             <li>Next.js 16, React 19, TypeScript, Supabase Auth, PostgreSQL with Drizzle ORM, JobAdder API and Resend email.</li>
@@ -567,9 +654,14 @@ dialog.game::backdrop{ background:rgba(20,26,34,.45); }
   /* opening a project lets its details rise in one by one */
   document.querySelectorAll('.proj').forEach(d => d.addEventListener('toggle', () => {
     if (!d.open || reduce) return;
-    d.querySelectorAll('.more li, .more .note').forEach((el, i) => el.animate(
+    const ease = 'cubic-bezier(.2,.7,.2,1)';
+    /* the preview first, then its rows arrive like new mail or new imports, then the notes */
+    d.querySelectorAll('.shot, .shot .w-row:not(.w-th), .shot .w-foot, .more li, .more .note').forEach((el, i) => el.animate(
       [{ opacity:0, transform:'translateY(8px)' }, { opacity:1, transform:'none' }],
-      { duration:380, delay:80 + i * 60, easing:'cubic-bezier(.2,.7,.2,1)', fill:'backwards' }));
+      { duration:380, delay:80 + i * 55, easing:ease, fill:'backwards' }));
+    d.querySelectorAll('.fresh .tag, .mg').forEach(el => el.animate(
+      [{ opacity:0, transform:'scale(.6)' }, { opacity:1, transform:'scale(1.08)', offset:.7 }, { opacity:1, transform:'none' }],
+      { duration:420, delay:520, easing:ease, fill:'backwards' }));
   }));
 
   /* copy email */
