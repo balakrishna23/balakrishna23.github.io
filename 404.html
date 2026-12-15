@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found · M. Bala Krishna</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ebe8e1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23141a22'/%3E%3Ccircle cx='10' cy='16' r='2.4' fill='white' opacity='.5'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='white' opacity='.75'/%3E%3Ccircle cx='22' cy='16' r='2.4' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after{ box-sizing:border-box; }
+html, body{ margin:0; min-height:100%; background:#ebe8e1; color:#141a22; font-family:"Geist", system-ui, sans-serif; -webkit-font-smoothing:antialiased; }
+canvas{ position:fixed; inset:0; width:100%; height:100%; }
+main{ position:relative; z-index:1; min-height:100vh; min-height:100dvh; display:grid; place-items:center; padding:24px 16px; }
+.card{ width:min(520px, 100%); background:#fff; border-radius:20px; padding:40px 40px 36px; box-shadow:0 0 0 1px rgba(20,26,34,.06), 0 30px 70px -40px rgba(20,26,34,.45); }
+.code{ margin:0; font:500 13px/1 "Geist Mono", ui-monospace, monospace; color:#59626e; }
+h1{ margin:14px 0 0; font-size:30px; line-height:1.15; font-weight:650; letter-spacing:-.03em; }
+p{ margin:10px 0 0; font-size:16px; line-height:1.6; color:#2c3440; }
+a.btn{ display:inline-flex; align-items:center; gap:8px; height:44px; margin-top:24px; padding:0 18px; border-radius:99px; background:#141a22; color:#fff; font-weight:550; text-decoration:none; transition:background-color .15s ease, transform .15s ease; }
+a.btn:hover{ background:#2453d6; transform:translateY(-1px); }
+a.btn:active{ transform:scale(.97); }
+:focus-visible{ outline:2px solid #2453d6; outline-offset:3px; }
+@media (max-width:520px){ .card{ padding:30px 22px 26px; } h1{ font-size:25px; } }
+</style>
+</head>
+<body>
+<canvas id="f" aria-hidden="true"></canvas>
+<main>
+  <div class="card">
+    <p class="code">404 · record not found</p>
+    <h1>This page didn’t survive the dedupe.</h1>
+    <p>The link may be old or mistyped. Everything that matters is on the home page.</p>
+    <a class="btn" href="/">Back to the portfolio →</a>
+  </div>
+</main>
+<script>
+(() => {
+  // a still field of raw records, scattered, with nothing clean in it
+  const cv = document.getElementById('f'), ctx = cv.getContext('2d');
+  const hash = (i, j) => { let h = Math.imul(i, 374761393) + Math.imul(j, 668265263) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); h ^= h >>> 16; return (h >>> 0) / 4294967295; };
+  function draw(){
+    const dpr = Math.min(devicePixelRatio || 1, 2), W = innerWidth, H = innerHeight, S = W < 760 ? 18 : 22;
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.lineCap = 'round';
+    for (let j = 0; j < H / S + 1; j++) for (let i = 0; i < W / S + 1; i++) {
+      const h1 = hash(i, j), h2 = hash(j + 91, i + 17), h3 = hash(i + 7, j + 313);
+      if (h1 < .3) continue;
+      const x = i * S + S * .5 + (h2 - .5) * S * .9, y = j * S + S * .5 + (h3 - .5) * S * .9;
+      const L = h3 < .45 ? 0 : 2 + h3 * 5, a = h2 * 6.2832;
+      ctx.strokeStyle = h2 > .84 ? `rgba(201,128,40,${.1 + h1 * .35})` : `rgba(29,39,51,${.1 + h1 * .35})`;
+      ctx.lineWidth = 1.3 + h1 * 2.2;
+      ctx.beginPath(); ctx.moveTo(x - Math.cos(a) * L / 2, y - Math.sin(a) * L / 2); ctx.lineTo(x + Math.cos(a) * L / 2, y + Math.sin(a) * L / 2); ctx.stroke();
+    }
+  }
+  draw(); addEventListener('resize', draw);
+})();
+</script>
+</body>
+</html>
